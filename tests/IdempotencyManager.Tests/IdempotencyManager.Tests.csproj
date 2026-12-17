@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="Xunit.SkippableFact" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\IdempotencyManager.AspNetCore\IdempotencyManager.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\IdempotencyManager.Redis\IdempotencyManager.Redis.csproj" />
+    <ProjectReference Include="..\..\src\IdempotencyManager.SqlServer\IdempotencyManager.SqlServer.csproj" />
+    <ProjectReference Include="..\..\src\IdempotencyManager.Cosmos\IdempotencyManager.Cosmos.csproj" />
+    <ProjectReference Include="..\..\samples\IdempotencyManager.SampleApi\IdempotencyManager.SampleApi.csproj" />
+  </ItemGroup>
+</Project>

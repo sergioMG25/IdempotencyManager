@@ -1,0 +1,29 @@
+@host = http://localhost:5080
+
+### Crear orden (repítelo con la misma key: devuelve la misma orden y Idempotent-Replayed: true)
+POST {{host}}/orders
+Content-Type: application/json
+Idempotency-Key: 7f9c2b1e-0001
+X-Correlation-Id: demo-correlation-001
+
+{ "customer": "ACME", "total": 150.25 }
+
+### Misma key con otro body: 422
+POST {{host}}/orders
+Content-Type: application/json
+Idempotency-Key: 7f9c2b1e-0001
+
+{ "customer": "ACME", "total": 999 }
+
+### Sin key: 400
+POST {{host}}/orders
+Content-Type: application/json
+
+{ "customer": "ACME", "total": 150.25 }
+
+### Factura desde la capa Application (IIdempotencyService)
+POST {{host}}/invoices/from-application
+Content-Type: application/json
+Idempotency-Key: inv-0001
+
+{ "orderId": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "amount": 150.25 }
