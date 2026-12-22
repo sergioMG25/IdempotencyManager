@@ -42,6 +42,7 @@ La base `Idempotency` de SQL Server debe existir; la tabla se crea sola. Cada st
 | `IdempotencyServiceTests` | `ExecuteAsync`: repetición, mismatch, liberación tras error, concurrencia y error claro sin store |
 | `CorrelationIdTests` | Header entrante, generación, valores inválidos, respuestas repetidas y propagación en `HttpClient` |
 | `SampleApiTests` | La API de ejemplo completa con `WebApplicationFactory` |
+| `PaymentsDemoTests` | Los seis escenarios de la demo de pagos |
 | `StoreContractTests` | El contrato de `IIdempotencyStore` para cada store |
 
 ## Ejecutar la API de ejemplo
@@ -52,6 +53,14 @@ dotnet run
 ```
 
 Escucha en `http://localhost:5080`. El archivo `requests.http` tiene peticiones listas para VS Code (REST Client) o Visual Studio. Cambia `Idempotency:Store` en `appsettings.json` a `Redis`, `SqlServer` o `Cosmos` para probar otro store.
+
+## Ejecutar la demo de pagos
+
+```bash
+dotnet run --project samples/IdempotencyManager.PaymentsDemo
+```
+
+Cliente, API y worker en un solo proceso, sin infraestructura. Los escenarios se explican en su [README](../samples/IdempotencyManager.PaymentsDemo/README.md).
 
 ## Generar los paquetes NuGet
 

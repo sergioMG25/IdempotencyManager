@@ -122,3 +122,5 @@ dotnet pack -c Release -o ./artifacts
 ```
 
 La API de ejemplo está en `samples/IdempotencyManager.SampleApi` (`dotnet run` y luego `requests.http`). El store se elige con `Idempotency:Store` en `appsettings.json` (`Memory`, `Redis`, `SqlServer` o `Cosmos`).
+
+`samples/IdempotencyManager.PaymentsDemo` muestra los problemas que resuelve la librería (respuestas perdidas, dobles clics, mensajes duplicados) con un solo comando y sin infraestructura: `dotnet run --project samples/IdempotencyManager.PaymentsDemo`. Ver su [README](samples/IdempotencyManager.PaymentsDemo/README.md).
