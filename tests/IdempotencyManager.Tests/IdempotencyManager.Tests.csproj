@@ -21,6 +21,7 @@
     <ProjectReference Include="..\..\src\IdempotencyManager.Redis\IdempotencyManager.Redis.csproj" />
     <ProjectReference Include="..\..\src\IdempotencyManager.SqlServer\IdempotencyManager.SqlServer.csproj" />
     <ProjectReference Include="..\..\src\IdempotencyManager.Cosmos\IdempotencyManager.Cosmos.csproj" />
+    <ProjectReference Include="..\..\samples\IdempotencyManager.PaymentsDemo\IdempotencyManager.PaymentsDemo.csproj" />
     <ProjectReference Include="..\..\samples\IdempotencyManager.SampleApi\IdempotencyManager.SampleApi.csproj" />
   </ItemGroup>
 </Project>
